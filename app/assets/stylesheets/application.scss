@@ -1,0 +1,14 @@
+// Sneat Core Theme
+@use "sneat/core";
+@use "sneat/theme-default";
+@use "sneat/demo";
+
+// Vendor Libs
+@use "sneat/perfect-scrollbar";
+@use "sneat/apexcharts";
+@use "sneat/highlight";
+
+// Page CSS (only if needed globally — usually no)
+/// @import "sneat/pages/page-auth";
+// @import "sneat/pages/page-account-settings";
+@use "custom";

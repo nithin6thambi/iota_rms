@@ -1,0 +1,23 @@
+.bx-action-btn{
+    font-size: 20px !important;
+}
+
+
+
+//mobile view for customer table
+@media (max-width: 768px) {
+  #table-customer {
+    th:nth-child(4),
+    td:nth-child(4),
+    th:nth-child(5),
+    td:nth-child(5) {
+      display: none !important;
+    }
+  }
+}
+
+
+.toast.fade {
+  opacity: 0 !important;
+  transition: opacity 0.25s ease-out;
+}

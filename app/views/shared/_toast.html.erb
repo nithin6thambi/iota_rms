@@ -1,0 +1,39 @@
+<%# REQUIRED LOCALS:
+    id: unique identifier (flash key, notification id, etc.)
+    title: the heading for the toast
+    message: the content
+    toast_type: one of: success, error, warning, info, notification
+%>
+
+
+<% type_classes = { "success" => "bg-success", "error" => "bg-danger", "warning" => "bg-warning text-dark", "info" => "bg-info", "notification" => "bg-primary" }; %>
+<% color_class = type_classes[toast_type] || "bg-primary" %>
+
+
+<div
+  data-toast-target="item"
+  data-toast-sound="<%= toast_type == 'notification' ? 'true' : 'false' %>"
+  class="toast show mb-2 shadow-sm border-0"
+  role="alert"
+  aria-live="assertive"
+  aria-atomic="true"
+  data-toast-id="<%= id %>"
+>
+
+  <div class="toast-header <%= color_class %> text-white">
+    <i class="bx bx-bell me-2"></i>
+
+    <strong class="me-auto"><%= title %></strong>
+
+    <button
+      type="button"
+      class="btn-close btn-close-white"
+      aria-label="Close"
+      data-action="toast#close"
+    ></button>
+  </div>
+
+  <div class="toast-body <%= color_class %> text-white">
+    <%= message %>
+  </div>
+</div>

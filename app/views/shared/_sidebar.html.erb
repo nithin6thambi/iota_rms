@@ -1,0 +1,59 @@
+<!-- Sidebar Brand -->
+<div class="app-brand demo">
+  <%= link_to root_path, class: "app-brand-link d-flex align-items-center gap-2" do %>
+
+    <!-- Icon -->
+    <span class="app-brand-logo demo d-flex align-items-center justify-content-center"
+          style="width: 48px; height: 48px; background: rgba(105,108,255,0.12); border-radius: 12px;">
+      <i class="bx bx-cube fs-3 text-primary"></i>
+    </span>
+
+    <!-- Text -->
+    <span class="app-brand-text demo fw-bold text-uppercase">
+      RMS
+    </span>
+
+  <% end %>
+
+  <!-- Mobile Menu Toggle -->
+  <a href="javascript:void(0);"
+     class="layout-menu-toggle menu-link text-large d-block d-xl-none ms-auto">
+    <i class="bx bx-chevron-left bx-sm"></i>
+  </a>
+</div>
+
+
+<div class="menu-inner-shadow"></div>
+
+<!-- Sidebar Menu -->
+<ul class="menu-inner py-1 mt-4">
+
+  <!-- Dashboard -->
+  <li class="menu-item <%= active_class(root_path) %>">
+    <%= link_to root_path, class: "menu-link" do %>
+      <i class="menu-icon bx bx-home-circle"></i>
+      <div>Dashboard</div>
+    <% end %>
+  </li>
+
+  <% if current_user&.pm? || current_user&.qc? || current_user&.admin?%>
+    <!-- Masters -->
+    <li class="menu-header small text-uppercase">
+      <span class="menu-header-text">Masters</span>
+    </li>
+
+    <li class="menu-item <%= active_class(recipes_path) %>">
+      <%= link_to recipes_path, class: "menu-link" do %>
+        <i class="menu-icon bx bx-receipt"></i>
+        <div>Recipes</div>
+
+        <% if current_user.qc? %>
+          <span class="badge bg-label-warning ms-auto">
+            Review
+          </span>
+        <% end %>
+      <% end %>
+    </li>
+  <% end %>
+
+</ul>

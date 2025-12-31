@@ -1,0 +1,19 @@
+<button id="pwa-install-btn"
+  style="display:none; position: fixed; bottom: 22px; right: 22px; z-index: 9999;"
+  class="btn btn-primary rounded-pill shadow-lg d-flex align-items-center gap-2 px-4 py-2">
+  <i class='bx bx-download fs-4'></i>
+  <span>Install App</span>
+</button>
+<style>
+  #pwa-install-btn {
+    transition: all 0.25s ease;
+  }
+  #pwa-install-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.15);
+  }
+  #pwa-install-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  }
+</style>

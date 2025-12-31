@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  recipient: one
+  recipient_type: Recipient
+  notif_type: MyString
+  title: MyString
+  body: MyText
+  meta: 
+  read: false
+  read_at: 2025-12-05 05:53:59
+
+two:
+  recipient: two
+  recipient_type: Recipient
+  notif_type: MyString
+  title: MyString
+  body: MyText
+  meta: 
+  read: false
+  read_at: 2025-12-05 05:53:59

@@ -1,0 +1,178 @@
+<%= form_with model: recipe do |f| %>
+
+  <% if recipe.errors.any? %>
+    <div class="alert alert-danger mb-4">
+      <ul class="mb-0">
+        <% recipe.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <!-- ===================== -->
+  <!-- RECIPE DETAILS -->
+  <!-- ===================== -->
+  <div class="mb-5">
+    <h5 class="fw-semibold mb-3">Recipe Details</h5>
+
+    <div class="row g-3">
+      <div class="col-lg-6">
+        <%= f.label :name, "Recipe Name", class: "form-label fw-semibold" %>
+        <%= f.text_field :name,
+              class: "form-control form-control-lg",
+              placeholder: "e.g. Premium Sole Mix",
+              required: true %>
+      </div>
+
+      <div class="col-lg-6">
+        <%= f.label :product_type, "Product Type", class: "form-label fw-semibold" %>
+        <%= f.select :product_type,
+              ["Seals", "Soles", "Gaskets", "O-Rings"],
+              { prompt: "Select product type" },
+              class: "form-select form-select-lg",
+              required: true %>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== -->
+  <!-- INGREDIENTS -->
+  <!-- ===================== -->
+  <div class="mb-5"
+       data-controller="ingredients">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="fw-semibold mb-0">Ingredients</h5>
+
+      <button type="button"
+              class="btn btn-outline-primary btn-sm"
+              data-action="ingredients#add">
+        + Add Ingredient
+      </button>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle">
+        <thead class="table-light">
+          <tr>
+            <th style="width:30%">Ingredient</th>
+            <th style="width:15%">Target (g)</th>
+            <th style="width:15%">Min (g)</th>
+            <th style="width:15%">Max (g)</th>
+            <th style="width:10%"></th>
+          </tr>
+        </thead>
+
+        <tbody data-ingredients-target="container">
+          <%= f.fields_for :recipe_ingredients do |ri| %>
+            <tr>
+              <td>
+                <%= ri.text_field :name,
+                      class: "form-control",
+                      placeholder: "Ingredient name",
+                      required: true %>
+              </td>
+
+              <td>
+                <%= ri.number_field :target_weight_g,
+                      step: 0.001,
+                      class: "form-control",
+                      required: true %>
+              </td>
+
+              <td>
+                <%= ri.number_field :tolerance_min_g,
+                      step: 0.001,
+                      class: "form-control",
+                      required: true %>
+              </td>
+
+              <td>
+                <%= ri.number_field :tolerance_max_g,
+                      step: 0.001,
+                      class: "form-control",
+                      required: true %>
+              </td>
+
+              <td class="text-center">
+                <%= ri.hidden_field :_destroy %>
+                <button type="button"
+                        class="btn btn-sm btn-outline-danger"
+                        data-action="ingredients#remove">
+                  ✕
+                </button>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ===================== -->
+    <!-- TEMPLATE FOR NEW ROW -->
+    <!-- ===================== -->
+    <template data-ingredients-target="template">
+      <tr>
+        <td>
+          <input type="text"
+                 name="recipe[recipe_ingredients_attributes][NEW_RECORD][name]"
+                 class="form-control"
+                 placeholder="Ingredient name"
+                 required>
+        </td>
+
+        <td>
+          <input type="number"
+                 step="0.001"
+                 name="recipe[recipe_ingredients_attributes][NEW_RECORD][target_weight_g]"
+                 class="form-control"
+                 required>
+        </td>
+
+        <td>
+          <input type="number"
+                 step="0.001"
+                 name="recipe[recipe_ingredients_attributes][NEW_RECORD][tolerance_min_g]"
+                 class="form-control"
+                 required>
+        </td>
+
+        <td>
+          <input type="number"
+                 step="0.001"
+                 name="recipe[recipe_ingredients_attributes][NEW_RECORD][tolerance_max_g]"
+                 class="form-control"
+                 required>
+        </td>
+
+        <td class="text-center">
+          <input type="hidden"
+                 name="recipe[recipe_ingredients_attributes][NEW_RECORD][_destroy]"
+                 value="false">
+          <button type="button"
+                  class="btn btn-sm btn-outline-danger"
+                  data-action="ingredients#remove">
+            ✕
+          </button>
+        </td>
+      </tr>
+    </template>
+
+  </div>
+
+  <!-- ===================== -->
+  <!-- ACTION BAR -->
+  <!-- ===================== -->
+  <div class="d-flex justify-content-end gap-3 pt-3 border-top">
+    <%= link_to "Cancel",
+          recipes_path,
+          class: "btn btn-outline-secondary px-4" %>
+
+    <%= f.submit(
+          recipe.persisted? ? "Update Recipe" : "Create Recipe",
+          class: "btn btn-warning btn-lg px-5"
+        ) %>
+  </div>
+
+<% end %>

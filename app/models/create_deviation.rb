@@ -1,0 +1,2 @@
+class CreateDeviation < ApplicationRecord
+end

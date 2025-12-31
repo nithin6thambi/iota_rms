@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"
+      class="light-style layout-menu-fixed"
+      data-theme="theme-default"
+      data-template="vertical-menu-template-free">
+
+<head>
+  <title><%= content_for(:title) || "RMS" %></title>
+  <meta name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0d6efd" />
+
+  <link rel="apple-touch-icon" href="<%= image_path 'logo.png' %>" />
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <!-- CSS -->
+  <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  
+  <!-- JS -->
+  <%= javascript_importmap_tags %>
+</head>
+
+<body>
+  <%= turbo_stream_from "toasts_user_#{current_user&.id}" if current_user %>
+  <div id="toast_container"
+    class="toast-container position-fixed top-0 end-0 p-3"
+    style="z-index: 99999;"
+    data-controller="toast">
+    <%= render "shared/flashes" %>
+  </div>
+  <!-- Layout wrapper -->
+  <div class="layout-wrapper layout-content-navbar">
+
+    <!-- Layout container -->
+    <div class="layout-container">
+
+      <!-- Sidebar -->
+      <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+        <%= render "shared/sidebar" %>
+      </aside>
+      <!-- /Sidebar -->
+
+      <!-- Layout page -->
+      <div class="layout-page">
+
+        <!-- Navbar -->
+        <%= render "shared/navbar" %>
+
+        <!-- Content wrapper -->
+        <div class="content-wrapper">
+
+          <!-- Page content -->
+          <div class="container-xxl flex-grow-1 container-p-y">
+            <%= yield %>
+            <%#= render 'shared/pwa_install_button' %>
+          </div>
+
+          <!-- Footer -->
+          <%= render "shared/footer" %>
+
+        </div>
+        <!-- /Content wrapper -->
+
+      </div>
+      <!-- /Layout page -->
+
+    </div>
+    <!-- /Layout container -->
+
+    <!-- Overlay (mobile sidebar) -->
+    <div class="layout-overlay layout-menu-toggle"></div>
+
+  </div>
+</body>
+</html>

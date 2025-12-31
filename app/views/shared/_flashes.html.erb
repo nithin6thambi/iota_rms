@@ -1,0 +1,11 @@
+<% flash.each do |type, msg| %>
+
+  <% type_classes = { "success" => "bg-success", "error" => "bg-danger", "warning" => "bg-warning text-dark", "info" => "bg-info", "notification" => "bg-primary" }; %>
+  <% toast_type = type_classes[type.to_s] || "info" %>
+
+  <%= render "shared/toast",
+        id: SecureRandom.uuid,
+        title: toast_type.capitalize,
+        message: sanitize(msg.to_s), 
+        toast_type: toast_type %>
+<% end %>

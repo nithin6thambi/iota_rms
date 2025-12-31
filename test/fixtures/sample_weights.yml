@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  device_id: MyString
+  sample_id: MyString
+  employee_id: MyString
+  weight_g: 9.99
+  raw_payload: 
+
+two:
+  device_id: MyString
+  sample_id: MyString
+  employee_id: MyString
+  weight_g: 9.99
+  raw_payload: 

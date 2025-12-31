@@ -1,0 +1,2 @@
+class SampleWeight < ApplicationRecord
+end

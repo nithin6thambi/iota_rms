@@ -1,0 +1,2 @@
+class BatchItem < ApplicationRecord
+end
